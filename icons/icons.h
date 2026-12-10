@@ -21,9 +21,9 @@
 
 #pragma once
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
-#include "core/core.h"
+#include "lvgl/lvgl.h"
 
 extern const lv_img_dsc_t b_icon_pie1;
 extern const lv_img_dsc_t b_icon_ding;

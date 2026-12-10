@@ -21,12 +21,36 @@
 
 #pragma once
 
-#include "ltd-button.h"
-#include "ltd-image.h"
-#include "ltd-list.h"
-#include "ltd-page.h"
-#include "ltd-text.h"
-#include "ltd-textarea.h"
-#include "ltd-text-action-row.h"
-#include "ltd-tablist.h"
-#include "ltd-lottie.h"
+#include "leetide-action-group.h"
+#include "leetide-button.h"
+#include "leetide-button-row.h"
+#include "leetide-check-group.h"
+#include "leetide-dialog.h"
+#include "leetide-hstackpanel.h"
+#include "leetide-image.h"
+#include "leetide-image-card.h"
+#include "leetide-list.h"
+#include "leetide-message-box.h"
+#include "leetide-page.h"
+#include "leetide-page-row.h"
+#include "leetide-radio-row.h"
+#include "leetide-radio-row-group.h"
+#include "leetide-switch-action-row.h"
+#include "leetide-text.h"
+#include "leetide-textarea.h"
+#include "leetide-text-card.h"
+#include "leetide-text-action-row.h"
+#include "leetide-tabs.h"
+#include "leetide-view-switcher.h"
+#include "leetide-vstackpanel.h"
+
+#if CONFIG_GUI_LINUX_DESKTOP
+
+#include "adw/adw-enums-private.h"
+#include "adw/adw-enums.h"
+#include "adw/adw-resources.h"
+#include "adw/adw-version.h"
+#include "adw/config.h"
+#include "adw/adwaita.h"
+
+#endif

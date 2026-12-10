@@ -19,6 +19,12 @@
 *
 *************************************************************************************/
 
-#pragma once
+#ifndef DE41D410_F989_4282_BF83_5E1C547FB88F
+#define DE41D410_F989_4282_BF83_5E1C547FB88F
 
-#include "ltd-empty-window.h"
+#include "leetide-empty-window.h"
+#include "leetide-image-resource-window.h"
+#include "leetide-application.h"
+#include "leetide-scene.h"
+
+#endif /* DE41D410_F989_4282_BF83_5E1C547FB88F */

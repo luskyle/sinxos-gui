@@ -1,5 +1,5 @@
 #! /usr/bin/bash
 
 sh clean.sh
-cmake -G Ninja . -D__linux__=1
+cmake -G Ninja .
 ninja

@@ -5,14 +5,16 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug leetide-gui(linux)",
+            "name": "Debug leetide-gui demo",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/main/Debug/test",
+            "program": "${workspaceFolder}/main/test",
             "args": [],
             "stopAtEntry": false,
-            "cwd": "${workspaceFolder}/main/Debug",
+            // "cwd": "${fileDirname}",
+            "cwd": "${workspaceFolder}/main/",
             "environment": [],
+            "externalConsole": false,
             "MIMode": "gdb",
             "setupCommands": [
                 {
@@ -41,17 +43,6 @@
                     "ignoreFailures": true
                 }
             ]
-        },
-        {
-            "name": "Debug leetide-gui(windows)",
-            "type": "cppvsdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/main/Debug/test.exe",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}/main/Debug",
-            "environment": [],
-            "console": "integratedTerminal"
         }
     ]
 }

@@ -21,9 +21,9 @@
 
 #pragma once
 
-#include "ltd-gui.h"
+#include "leetide-gui.h"
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
 void regedit_main_page_event(ui_tree* tree);
 

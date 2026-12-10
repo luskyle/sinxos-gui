@@ -5,28 +5,34 @@ project(${EXE_NAME})
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/set_console_output_color.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/debug_feature.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/readconfig.cmake)
 
 
-file(GLOB SRC
-    ${CMAKE_SOURCE_DIR}/*.c
-    ${CMAKE_SOURCE_DIR}/ui/*.c
-)
-message(${YELLOW} ${SRC} ${RESET})
+if(CONFIG_GUI_LINUX_DESKTOP)
 
+    file(GLOB SRC
+        ${CMAKE_SOURCE_DIR}/*.c
+    )
+    message(${YELLOW} ${SRC} ${RESET})
 
-add_executable(${EXE_NAME} ${SRC})
-message(${YELLOW} CMAKE_CURRENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} ${RESET})
+    add_executable(${EXE_NAME} ${SRC})
+    message(${YELLOW} CMAKE_CURRENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} ${RESET})
 
+    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/desktop_linux.cmake)
 
-if(__linux__)
+elseif(CONFIG_GUI_LINUX_WATCH)
 
-    set(LINUX_INSTALL_LOCAL "/usr/local")
-    set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/Debug)
-    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.cmake)
+    file(GLOB SRC
+        ${CMAKE_SOURCE_DIR}/*.c
+        ${CMAKE_SOURCE_DIR}/ui/*.c
+    )
+    message(${YELLOW} ${SRC} ${RESET})
 
-elseif(__WIN32__)
+    add_executable(${EXE_NAME} ${SRC})
+    message(${YELLOW} CMAKE_CURRENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} ${RESET})
 
-    set(WINDOWS_INSTALL_X86 "C:/Program Files (x86)")
-    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/windows.cmake)
+    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/watch_linux.cmake)
+
+elseif(CONFIG_GUI_LINUX_EMBEDDED)
 
 endif()

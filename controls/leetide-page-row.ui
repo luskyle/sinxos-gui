@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="LeetidePageRow" parent="AdwPreferencesRow">
+    <style>
+        <class name="radio-row"/>
+    </style>
+    <property name="child">
+        <object class="GtkBox" id="contents">
+            <child>
+                <object class="GtkLabel" id="title">
+                    <binding name="visible">
+                    <closure function="string_is_not_empty" type="gboolean">
+                        <lookup name="label">title</lookup>
+                    </closure>
+                    </binding>
+                    <property name="halign">start</property>
+                    <property name="label" bind-source="LeetidePageRow" bind-property="title" bind-flags="sync-create"/>
+                    <property name="ellipsize">end</property>
+                    <property name="mnemonic-widget">LeetidePageRow</property>
+                    <property name="use-underline" bind-source="LeetidePageRow" bind-property="use-underline" bind-flags="sync-create"/>
+                    <property name="xalign">0.5</property>
+                    <property name="justify">center</property>
+                    <property name="use-markup" bind-source="LeetidePageRow" bind-property="use-markup" bind-flags="sync-create"/>
+                    <style>
+                        <class name="title"/>
+                    </style>
+                </object>
+            </child>
+            <child>
+                <object class="GtkBox" id="suffixes">
+                    <property name="visible">True</property>
+                    <property name="halign">end</property>
+                        <property name="hexpand">True</property>
+                    <style>
+                        <class name="suffixes"/>
+                        <class name="radio-row-suffix"/>
+                    </style>
+                </object>
+            </child>
+        </object>
+    </property>
+    <!-- <property name="child">
+        <object class="AdwLeaflet" id="page">
+            <property name="can-unfold">False</property>
+            <property name="can-navigate-back">True</property>
+            <child>
+                <object class="GtkBox" id="box">
+                    <property name="visible">false</property>
+                    <property name="halign">center</property>
+                    <property name="valign">start</property>
+                        <property name="hexpand">True</property>
+                </object>
+            </child>
+        </object>
+    </property> -->
+  </template>
+</interface>

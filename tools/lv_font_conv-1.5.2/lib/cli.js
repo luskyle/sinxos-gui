@@ -261,7 +261,7 @@ List of characters to copy, belongs to previously declared "--font". Examples:
 
   parser.add_argument('--lv-include', {
     metavar: '<path>',
-    help: 'Set alternate "core.h" path (for --format lvgl).'
+    help: 'Set alternate "lvgl.h" path (for --format lvgl).'
   });
 
   parser.add_argument('--full-info', {

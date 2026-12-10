@@ -9,6 +9,7 @@ file(GLOB_RECURSE LVGL_SOURCE
     ${COMPONENT_DIR}/3rd/lvgl/src/layouts/*.c
     ${COMPONENT_DIR}/3rd/lvgl/src/libs/*.c
     ${COMPONENT_DIR}/3rd/lvgl/src/misc/*.c
+    ${COMPONENT_DIR}/3rd/lvgl/src/osal/*.c
     ${COMPONENT_DIR}/3rd/lvgl/src/others/*.c
     ${COMPONENT_DIR}/3rd/lvgl/src/stdlib/*.c
     ${COMPONENT_DIR}/3rd/lvgl/src/themes/*.c

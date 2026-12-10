@@ -73,9 +73,9 @@ class Converter {
 
     get_c_header(out_name: string): string {
         var $c_header =
-        `#if __linux___EMBEDDED
+        `#if CONFIG_GUI_LINUX_EMBEDDED
         #ifdef __has_include
-    #if __has_include("core.h")
+    #if __has_include("lvgl.h")
         #ifndef LV_LVGL_H_INCLUDE_SIMPLE
             #define LV_LVGL_H_INCLUDE_SIMPLE
         #endif
@@ -83,9 +83,9 @@ class Converter {
 #endif
 
 #if defined(LV_LVGL_H_INCLUDE_SIMPLE)
-    #include "core.h"
+    #include "lvgl.h"
 #else
-    #include "core/core.h"
+    #include "3rd/lvgl/lvgl.h"
 #endif
 
 
@@ -100,7 +100,7 @@ class Converter {
 #define ${$attr_name}
 #endif
 
-const ${$attr_name} uint8_t ` + out_name+ "_map[] = {";
+const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST ${$attr_name} uint8_t ` + out_name+ "_map[] = {";
 
         return $c_header;
     }

@@ -21,15 +21,19 @@
 
 #pragma once
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-
+/*********************
+ *      INCLUDES
+ *********************/
 #include "styles/themes/lv_theme.h"
+
+#if LV_USE_THEME_DEFAULT
 
 /**
  * Initialize the theme
@@ -60,9 +64,15 @@ bool lv_theme_default_is_inited(void);
  */
 void lv_theme_default_deinit(void);
 
+/**********************
+ *      MACROS
+ **********************/
 
 #endif
 
 #ifdef __cplusplus
 } /*extern "C"*/
+#endif
+
+
 #endif

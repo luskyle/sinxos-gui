@@ -1,5 +1,5 @@
 # 读取文件内容
-file(STRINGS .config lines NEWLINE_CONSUME)
+file(STRINGS sdkconfig lines NEWLINE_CONSUME)
 # message(kconfig=${lines})
 
 

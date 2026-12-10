@@ -1,243 +1,31 @@
-#####################################################################################
-# 
-# LGPL Licence
-# 
-# Copyright (C) 2024-2029 luzhanhui, BOE. All right reserved.
-#
-# leetide-ext-gui is free software: you can redistribute it and/or modify 
-# it under the terms of the GNU Lesser General Public License as published by 
-# the Free Software Foundation, either version 3 of the License, or 
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful, but
-# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY 
-# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for 
-# more details.
-#
-# You should have received a copy of the GNU Lesser General Public License along 
-# with leetide-ext-gui. If not, see <https://www.gnu.org/licenses/>.
-#
-#####################################################################################/
+# esp32 专属，文件默认名称为 Kconfig
 
 mainmenu "leetide GUI configuration"
 
-menu "controls"
-    config USE_LABEL
-        bool "use label"
-        default y
-
-    config USE_IMAGE
-        bool "use image"
-        default y if USE_LABEL
-        depends on USE_LABEL
-
-    config USE_BUTTON
-        bool "use button"
-        default y if USE_LABEL
-        depends on USE_LABEL
-
-    config USE_LIST
-        bool "use list"
-        default y if USE_LABEL
-        depends on USE_LABEL
-
-    config USE_TABVIEW
-        bool "use tabview"
-        default y if USE_LABEL
-        depends on USE_LABEL
-
-    config USE_BAR
-        bool "use bar"
-        default y
-
-    config USE_BUTTONMATRIX
-        bool "use button matrix"
-        default y
-
-    config USE_CALENDAR
-        bool "use calendar"
-        default y
-
-    config USE_CANVAS
-        bool "use canvas"
-        default y
-
-    config USE_CHART
-        bool "use chart"
-        default y
-
-    config USE_CHECKBOX
-        bool "use checkbox"
-        default y
-
-    config USE_DROPDOWN
-        bool "use dropdown"
-        default y
-
-    config USE_IMAGEBUTTON
-        bool "use image button"
-        default y
-
-    config USE_KEYBOARD
-        bool "use keyboard"
-        default y
-
-    config USE_MENU
-        bool "use menu"
-        default y
-
-    config USE_MSGBOX
-        bool "use message box"
-        default y
-
-    config USE_ROLLER
-        bool "use roller"
-        default y
-
-    config USE_SCALE
-        bool "use scale"
-        default y
-
-    config USE_SLIDER
-        bool "use slider"
-        default y
-
-    config USE_TEXTAREA
-        bool "use span"
-        default y
-
-    config USE_SPINBOX
-        bool "use spinbox"
-        default y
-
-    config USE_SPINNER
-        bool "use spinner"
-        default y
-
-    config USE_INPUT
-        bool "use input"
-        default y
-
-    config USE_TABLE
-        bool "use table"
-        default y
-
-    config USE_TILEVIEW
-        bool "use tileview"
-        default y
-
-    config USE_WIN
-        bool "use window"
-        default y
-
-    config USE_FLEX
-        bool "use flex"
-        default y
-
-    config USE_GRID
-        bool "use grid"
-        default y
-
-    config USE_QRCODE
-        bool "use qrcode"
-        default y
-
-    config USE_BARCODE
-        bool "use barcode"
-        default y
-endmenu
-
-
-menu "image"
-    config USE_LODEPNG
-        bool "use lodepng decoder library"
-        default y
-
-    config USE_LIBPNG
-        bool "use libpng decoder library"
-        default y
-
-    config USE_BMP
-        bool "use bmp decoder library"
-        default y
-
-    config USE_GIF
-        bool "use gif decoder library"
-        default y
-
-    config USE_LIBJPEG_TURBO
-        bool "use libjpeg-turbo decoder library"
-        default y
-
-    config USE_BIN_DECODER
-        bool "use bin decoder library"
-        default n
-
-    config USE_RLOTTIE
-        bool "use rlottie decoder library"
-        default y
-endmenu
-
-
-menu "video"
-    config USE_FFMPEG
-        bool "use ffmpeg decoder library"
-        default y
-endmenu
-
-
-menu "font"
-    config USE_FREETYPE
-        bool "use freetype decoder library"
-        default y
-    
-    config USE_TINY_TTF
-        bool "use tiny ttf decoder library"
-        default y
-endmenu
-
-
 choice
-	prompt "build shared/static library"
-	default BUILD_SHARED
+	prompt "target OS"
+	default OS_LINUX
 
-	config BUILD_SHARED
-		bool "shared"
-	config BUILD_STATIC
-		bool "static"
+	config OS_LINUX
+		bool "linux"
+	config OS_ESP32
+		bool "esp32"
 endchoice
 
+menu "linux configuration"
+	visible if OS_LINUX
+endmenu
 
 choice
-    prompt "GUI mode(poll/peek)"
-    default POLL_MODE
+	prompt "graphic library"
+	default GRAPHIC_LIB_LVGL
 
-    config POLL_MODE
-        bool "poll mode"
-    
-    config PEEK_MODE
-        bool "peek mode"
+	config GRAPHIC_LIB_LVGL
+		bool "LVGL"
+	config GRAPHIC_U_GFX
+		bool "uGFX"
 endchoice
 
-
-menu "debug"
-    config USE_LOG
-        bool "write log to standard output stream"
-        default y
-    
-    config USE_ASSERT
-        bool "use assert"
-        default n
-
-    config USE_SYSMON
-        bool "use system monitor"
-        default n
-
-    config USE_PROFILER
-        bool "use runtime performance profiler"
-        default n
-
-    config USE_MONKEY
-        bool "use monkey test"
-        default n
-endmenu
+if GRAPHIC_LIB_LVGL
+	rsource 3rd/lvgl/Kconfig
+endif

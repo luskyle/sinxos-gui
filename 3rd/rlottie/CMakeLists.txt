@@ -125,7 +125,7 @@ if (LOTTIE_ASAN)
 endif()
 
 if (NOT LIB_INSTALL_DIR)
-    set (LIB_INSTALL_DIR "/usr/local/leetide/lib")
+    set (LIB_INSTALL_DIR "/usr/lib")
 endif (NOT LIB_INSTALL_DIR)
 
 #declare source and include files
@@ -138,7 +138,7 @@ if (LOTTIE_TEST)
     add_subdirectory(test)
 endif()
 
-SET(PREFIX /usr/local/leetide)
+SET(PREFIX ${CMAKE_INSTALL_PREFIX})
 SET(EXEC_DIR ${PREFIX})
 SET(LIBDIR ${LIB_INSTALL_DIR})
 SET(INCDIR ${PREFIX}/include)

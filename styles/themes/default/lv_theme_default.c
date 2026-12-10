@@ -20,14 +20,16 @@
 *************************************************************************************/
 
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
 
-#include "core/core.h" /*To see all the widgets*/
-#include "core/misc/lv_color.h"
-#include "core/lv_global.h"
+#include "3rd/lvgl/lvgl.h" /*To see all the widgets*/
+
+#if LV_USE_THEME_DEFAULT
+
 #include "styles/themes/lv_theme.h"
-#include "styles/ltd-style-parser.h"
+#include "3rd/lvgl/misc/lv_color.h"
+#include "3rd/lvgl/core/lv_global.h"
 
 /*********************
  *      DEFINES
@@ -112,60 +114,65 @@ typedef struct {
     /*Parts*/
     lv_style_t knob;
 
-    // arc style
+#if LV_USE_ARC
     lv_style_t arc_indic;
     lv_style_t arc_indic_primary;
+#endif
 
-#if CONFIG_USE_CHART
+#if LV_USE_CHART
     lv_style_t chart_series, chart_indic, chart_bg;
 #endif
 
-#if CONFIG_USE_DROPDOWN
+#if LV_USE_DROPDOWN
     lv_style_t dropdown_list;
 #endif
 
-#if CONFIG_USE_CHECKBOX
+#if LV_USE_CHECKBOX
     lv_style_t cb_marker, cb_marker_checked;
 #endif
 
+#if LV_USE_SWITCH
     lv_style_t switch_knob;
+#endif
 
+#if LV_USE_LINE
     lv_style_t line;
+#endif
 
-#if CONFIG_USE_TABLE
+#if LV_USE_TABLE
     lv_style_t table_cell;
 #endif
 
-#if CONFIG_USE_INPUT
+#if LV_USE_INPUT
     lv_style_t ta_cursor, ta_placeholder;
 #endif
 
-#if CONFIG_USE_CALENDAR
+#if LV_USE_CALENDAR
     lv_style_t calendar_btnm_bg, calendar_btnm_day, calendar_header;
 #endif
 
-#if CONFIG_USE_MENU
+#if LV_USE_MENU
     lv_style_t menu_bg, menu_cont, menu_sidebar_cont, menu_main_cont, menu_page, menu_header_cont, menu_header_btn,
                menu_section, menu_pressed, menu_separator;
 #endif
 
-#if CONFIG_USE_MSGBOX
+#if LV_USE_MSGBOX
     lv_style_t msgbox_backdrop_bg;
 #endif
 
-#if CONFIG_USE_KEYBOARD
+#if LV_USE_KEYBOARD
     lv_style_t keyboard_button_bg;
 #endif
 
-#if CONFIG_USE_LIST
+#if LV_USE_LIST
     lv_style_t list_bg, list_btn, list_item_grow;
 #endif
 
-#if CONFIG_USE_TABVIEW
+#if LV_USE_TABVIEW
     lv_style_t tab_bg_focus, tab_btn;
 #endif
 
-#if CONFIG_USE_SCALE
+#if LV_USE_SCALE
     lv_style_t scale;
 #endif
 } my_theme_styles_t;
@@ -201,13 +208,13 @@ static void style_init_reset(lv_style_t * style);
 
 static lv_color_t dark_color_filter_cb(const lv_color_filter_dsc_t * f, lv_color_t c, lv_opa_t opa)
 {
-    LEETIDE_UNUSED(f);
+    LV_UNUSED(f);
     return lv_color_darken(c, opa);
 }
 
 static lv_color_t grey_filter_cb(const lv_color_filter_dsc_t * f, lv_color_t color, lv_opa_t opa)
 {
-    LEETIDE_UNUSED(f);
+    LV_UNUSED(f);
     if(theme_def->base.flags & MODE_DARK) return lv_color_mix(lv_palette_darken(LV_PALETTE_GREY, 2), color, opa);
     else return lv_color_mix(lv_palette_lighten(LV_PALETTE_GREY, 2), color, opa);
 }
@@ -245,20 +252,14 @@ static void style_init(my_theme_t * theme)
 #endif
 
     style_init_reset(&theme->styles.scrollbar);
-    lv_color_t sb_color = (theme->base.flags & MODE_DARK) ? lv_palette_darken(LV_PALETTE_GREY, 2) : lv_palette_main(LV_PALETTE_GREY);
+    lv_color_t sb_color = (theme->base.flags & MODE_DARK) ? lv_palette_darken(LV_PALETTE_GREY,
+                                                                              2) : lv_palette_main(LV_PALETTE_GREY);
     lv_style_set_bg_color(&theme->styles.scrollbar, sb_color);
 
     lv_style_set_radius(&theme->styles.scrollbar, LV_RADIUS_CIRCLE);
     lv_style_set_pad_all(&theme->styles.scrollbar, _LV_DPX_CALC(theme->disp_dpi, 7));
     lv_style_set_width(&theme->styles.scrollbar,  _LV_DPX_CALC(theme->disp_dpi, 5));
     lv_style_set_bg_opa(&theme->styles.scrollbar,  LV_OPA_40);
-
-    // char* css_scrollbar = "{"
-    //                 "radius:0x7FFF;"
-    //             "}";
-    // ltd_css_node* node = ltd_style_create_from_css(css_scrollbar);
-    // theme->styles.scrollbar = *(node->style);
-
 
 #if TRANSITION_TIME
     lv_style_set_transition(&theme->styles.scrollbar, &theme->trans_normal);
@@ -438,7 +439,7 @@ static void style_init(my_theme_t * theme)
     style_init_reset(&theme->styles.anim_fast);
     lv_style_set_anim_duration(&theme->styles.anim_fast, 120);
 
-    // arc theme
+#if LV_USE_ARC
     style_init_reset(&theme->styles.arc_indic);
     lv_style_set_arc_color(&theme->styles.arc_indic, theme->color_grey);
     lv_style_set_arc_width(&theme->styles.arc_indic, _LV_DPX_CALC(theme->disp_dpi, 15));
@@ -446,12 +447,13 @@ static void style_init(my_theme_t * theme)
 
     style_init_reset(&theme->styles.arc_indic_primary);
     lv_style_set_arc_color(&theme->styles.arc_indic_primary, theme->base.color_primary);
-
-#if CONFIG_USE_DROPDOWN
-    style_init_reset(&theme->styles.dropdown_list);
-    lv_style_set_max_height(&theme->styles.dropdown_list, CONFIG_DPI * 2);
 #endif
-#if CONFIG_USE_CHECKBOX
+
+#if LV_USE_DROPDOWN
+    style_init_reset(&theme->styles.dropdown_list);
+    lv_style_set_max_height(&theme->styles.dropdown_list, LV_DPI_DEF * 2);
+#endif
+#if LV_USE_CHECKBOX
     style_init_reset(&theme->styles.cb_marker);
     lv_style_set_pad_all(&theme->styles.cb_marker, _LV_DPX_CALC(theme->disp_dpi, 3));
     lv_style_set_border_width(&theme->styles.cb_marker, BORDER_WIDTH);
@@ -466,17 +468,19 @@ static void style_init(my_theme_t * theme)
     lv_style_set_text_font(&theme->styles.cb_marker_checked, theme->base.font_small);
 #endif
 
-    // switch theme
+#if LV_USE_SWITCH
     style_init_reset(&theme->styles.switch_knob);
     lv_style_set_pad_all(&theme->styles.switch_knob, - _LV_DPX_CALC(theme->disp_dpi, 4));
     lv_style_set_bg_color(&theme->styles.switch_knob, lv_color_white());
+#endif
 
-    // line theme
+#if LV_USE_LINE
     style_init_reset(&theme->styles.line);
     lv_style_set_line_width(&theme->styles.line, 1);
     lv_style_set_line_color(&theme->styles.line, theme->color_text);
+#endif
 
-#if CONFIG_USE_CHART
+#if LV_USE_CHART
     style_init_reset(&theme->styles.chart_bg);
     lv_style_set_border_post(&theme->styles.chart_bg, false);
     lv_style_set_pad_column(&theme->styles.chart_bg, _LV_DPX_CALC(theme->disp_dpi, 10));
@@ -497,7 +501,7 @@ static void style_init(my_theme_t * theme)
     lv_style_set_bg_opa(&theme->styles.chart_indic, LV_OPA_COVER);
 #endif
 
-#if CONFIG_USE_MENU
+#if LV_USE_MENU
     style_init_reset(&theme->styles.menu_bg);
     lv_style_set_pad_all(&theme->styles.menu_bg, 0);
     lv_style_set_pad_gap(&theme->styles.menu_bg, 0);
@@ -558,14 +562,14 @@ static void style_init(my_theme_t * theme)
     lv_style_set_pad_ver(&theme->styles.menu_separator, PAD_TINY);
 #endif
 
-#if CONFIG_USE_TABLE
+#if LV_USE_TABLE
     style_init_reset(&theme->styles.table_cell);
     lv_style_set_border_width(&theme->styles.table_cell, _LV_DPX_CALC(theme->disp_dpi, 1));
     lv_style_set_border_color(&theme->styles.table_cell, theme->color_grey);
     lv_style_set_border_side(&theme->styles.table_cell, LV_BORDER_SIDE_TOP | LV_BORDER_SIDE_BOTTOM);
 #endif
 
-#if CONFIG_USE_INPUT
+#if LV_USE_INPUT
     style_init_reset(&theme->styles.ta_cursor);
     lv_style_set_border_color(&theme->styles.ta_cursor, theme->color_text);
     lv_style_set_border_width(&theme->styles.ta_cursor, _LV_DPX_CALC(theme->disp_dpi, 2));
@@ -579,7 +583,7 @@ static void style_init(my_theme_t * theme)
                                                                                 2) : lv_palette_lighten(LV_PALETTE_GREY, 1));
 #endif
 
-#if CONFIG_USE_CALENDAR
+#if LV_USE_CALENDAR
     style_init_reset(&theme->styles.calendar_btnm_bg);
     lv_style_set_pad_all(&theme->styles.calendar_btnm_bg, PAD_SMALL);
     lv_style_set_pad_gap(&theme->styles.calendar_btnm_bg, PAD_SMALL / 2);
@@ -597,19 +601,19 @@ static void style_init(my_theme_t * theme)
     lv_style_set_pad_gap(&theme->styles.calendar_header, PAD_SMALL);
 #endif
 
-#if CONFIG_USE_MSGBOX
+#if LV_USE_MSGBOX
     style_init_reset(&theme->styles.msgbox_backdrop_bg);
     lv_style_set_bg_color(&theme->styles.msgbox_backdrop_bg, lv_palette_main(LV_PALETTE_GREY));
     lv_style_set_bg_opa(&theme->styles.msgbox_backdrop_bg, LV_OPA_50);
 #endif
-#if CONFIG_USE_KEYBOARD
+#if LV_USE_KEYBOARD
     style_init_reset(&theme->styles.keyboard_button_bg);
     lv_style_set_shadow_width(&theme->styles.keyboard_button_bg, 0);
     lv_style_set_radius(&theme->styles.keyboard_button_bg,
                         theme->disp_size == DISP_SMALL ? RADIUS_DEFAULT / 2 : RADIUS_DEFAULT);
 #endif
 
-#if CONFIG_USE_TABVIEW
+#if LV_USE_TABVIEW
     style_init_reset(&theme->styles.tab_btn);
     lv_style_set_border_color(&theme->styles.tab_btn, theme->base.color_primary);
     lv_style_set_border_width(&theme->styles.tab_btn, BORDER_WIDTH * 2);
@@ -620,7 +624,7 @@ static void style_init(my_theme_t * theme)
     lv_style_set_outline_pad(&theme->styles.tab_bg_focus, -BORDER_WIDTH);
 #endif
 
-#if CONFIG_USE_LIST
+#if LV_USE_LIST
     style_init_reset(&theme->styles.list_bg);
     lv_style_set_pad_hor(&theme->styles.list_bg, PAD_DEF);
     lv_style_set_pad_ver(&theme->styles.list_bg, 0);
@@ -639,7 +643,7 @@ static void style_init(my_theme_t * theme)
     lv_style_set_transform_width(&theme->styles.list_item_grow, PAD_DEF);
 #endif
 
-#if CONFIG_USE_SCALE
+#if LV_USE_SCALE
     style_init_reset(&theme->styles.scale);
     lv_style_set_line_color(&theme->styles.scale, theme->color_text);
     lv_style_set_line_width(&theme->styles.scale, LV_DPX(2));
@@ -740,7 +744,7 @@ bool lv_theme_default_is_inited(void)
 
 static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 {
-    LEETIDE_UNUSED(th);
+    LV_UNUSED(th);
 
     my_theme_t * theme = theme_def;
 
@@ -752,21 +756,21 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 
     if(lv_obj_check_type(obj, &lv_obj_class)) {
-#if CONFIG_USE_TABVIEW
+#if LV_USE_TABVIEW
         lv_obj_t * parent = lv_obj_get_parent(obj);
         /*Tabview content area*/
-        if(parent && lv_obj_check_type(parent, &ltd_tablist_class) && lv_obj_get_index(obj) == 1) {
+        if(parent && lv_obj_check_type(parent, &lv_tabview_class) && lv_obj_get_index(obj) == 1) {
             return;
         }
         /*Tabview button container*/
-        else if(lv_obj_check_type(parent, &ltd_tablist_class) && lv_obj_get_index(obj) == 0) {
+        else if(lv_obj_check_type(parent, &lv_tabview_class) && lv_obj_get_index(obj) == 0) {
             lv_obj_add_style(obj, &theme->styles.bg_color_white, 0);
             lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
             lv_obj_add_style(obj, &theme->styles.tab_bg_focus, LV_STATE_FOCUS_KEY);
             return;
         }
         /*Tabview pages*/
-        else if(parent && lv_obj_check_type(lv_obj_get_parent(parent), &ltd_tablist_class)) {
+        else if(parent && lv_obj_check_type(lv_obj_get_parent(parent), &lv_tabview_class)) {
             lv_obj_add_style(obj, &theme->styles.pad_normal, 0);
             lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
             lv_obj_add_style(obj, &theme->styles.scrollbar_scrolled, LV_PART_SCROLLBAR | LV_STATE_SCROLLED);
@@ -774,7 +778,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         }
 #endif
 
-#if CONFIG_USE_WIN
+#if LV_USE_WIN
         /*Header*/
         if(lv_obj_get_index(obj) == 0 && lv_obj_check_type(lv_obj_get_parent(obj), &lv_win_class)) {
             lv_obj_add_style(obj, &theme->styles.bg_color_grey, 0);
@@ -791,7 +795,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         }
 #endif
 
-#if CONFIG_USE_CALENDAR
+#if LV_USE_CALENDAR
         if(lv_obj_check_type(lv_obj_get_parent(obj), &lv_calendar_class)) {
             /*No style*/
             return;
@@ -802,13 +806,13 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
         lv_obj_add_style(obj, &theme->styles.scrollbar_scrolled, LV_PART_SCROLLBAR | LV_STATE_SCROLLED);
     }
-#if CONFIG_USE_BUTTON
+#if LV_USE_BUTTON
     else if(lv_obj_check_type(obj, &lv_button_class)) {
 
-#if CONFIG_USE_TABVIEW
+#if LV_USE_TABVIEW
         lv_obj_t * parent = lv_obj_get_parent(obj);
         if(parent && lv_obj_get_index(parent) == 0) { /*Tabview header*/
-            if(lv_obj_check_type(lv_obj_get_parent(parent), &ltd_tablist_class)) {
+            if(lv_obj_check_type(lv_obj_get_parent(parent), &lv_tabview_class)) {
                 lv_obj_add_style(obj, &theme->styles.pressed, LV_STATE_PRESSED);
                 lv_obj_add_style(obj, &theme->styles.bg_color_primary_muted, LV_STATE_CHECKED);
                 lv_obj_add_style(obj, &theme->styles.tab_btn, LV_STATE_CHECKED);
@@ -832,7 +836,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.bg_color_secondary, LV_STATE_CHECKED);
         lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
 
-#if CONFIG_USE_MENU
+#if LV_USE_MENU
         if(lv_obj_check_type(lv_obj_get_parent(obj), &lv_menu_sidebar_header_cont_class) ||
             lv_obj_check_type(lv_obj_get_parent(obj), &lv_menu_main_header_cont_class)) {
             lv_obj_add_style(obj, &theme->styles.menu_header_btn, 0);
@@ -842,16 +846,16 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-
-    // apply line theme
+#if LV_USE_LINE
     else if(lv_obj_check_type(obj, &lv_line_class)) {
         lv_obj_add_style(obj, &theme->styles.line, 0);
     }
+#endif
 
-#if CONFIG_USE_BUTTONMATRIX
+#if LV_USE_BUTTONMATRIX
     else if(lv_obj_check_type(obj, &lv_buttonmatrix_class)) {
 
-#if CONFIG_USE_CALENDAR
+#if LV_USE_CALENDAR
         if(lv_obj_check_type(lv_obj_get_parent(obj), &lv_calendar_class)) {
             lv_obj_add_style(obj, &theme->styles.calendar_btnm_bg, 0);
             lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
@@ -876,7 +880,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_BAR
+#if LV_USE_BAR
     else if(lv_obj_check_type(obj, &lv_bar_class)) {
         lv_obj_add_style(obj, &theme->styles.bg_color_primary_muted, 0);
         lv_obj_add_style(obj, &theme->styles.circle, 0);
@@ -887,7 +891,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_SLIDER
+#if LV_USE_SLIDER
     else if(lv_obj_check_type(obj, &lv_slider_class)) {
         lv_obj_add_style(obj, &theme->styles.bg_color_primary_muted, 0);
         lv_obj_add_style(obj, &theme->styles.circle, 0);
@@ -904,7 +908,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_TABLE
+#if LV_USE_TABLE
     else if(lv_obj_check_type(obj, &lv_table_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_zero, 0);
@@ -922,7 +926,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_CHECKBOX
+#if LV_USE_CHECKBOX
     else if(lv_obj_check_type(obj, &lv_checkbox_class)) {
         lv_obj_add_style(obj, &theme->styles.pad_gap, 0);
         lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
@@ -939,7 +943,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-    // switch theme settings
+#if LV_USE_SWITCH
     else if(lv_obj_check_type(obj, &lv_switch_class)) {
         lv_obj_add_style(obj, &theme->styles.bg_color_grey, 0);
         lv_obj_add_style(obj, &theme->styles.circle, 0);
@@ -957,8 +961,9 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.transition_normal, LV_PART_INDICATOR | LV_STATE_CHECKED);
         lv_obj_add_style(obj, &theme->styles.transition_normal, LV_PART_INDICATOR);
     }
+#endif
 
-#if CONFIG_USE_CHART
+#if LV_USE_CHART
     else if(lv_obj_check_type(obj, &lv_chart_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_small, 0);
@@ -971,7 +976,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_ROLLER
+#if LV_USE_ROLLER
     else if(lv_obj_check_type(obj, &lv_roller_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.anim, 0);
@@ -983,7 +988,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_DROPDOWN
+#if LV_USE_DROPDOWN
     else if(lv_obj_check_type(obj, &lv_dropdown_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_small, 0);
@@ -1008,15 +1013,16 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-    // apply arc theme
+#if LV_USE_ARC
     else if(lv_obj_check_type(obj, &lv_arc_class)) {
         lv_obj_add_style(obj, &theme->styles.arc_indic, 0);
         lv_obj_add_style(obj, &theme->styles.arc_indic, LV_PART_INDICATOR);
         lv_obj_add_style(obj, &theme->styles.arc_indic_primary, LV_PART_INDICATOR);
         lv_obj_add_style(obj, &theme->styles.knob, LV_PART_KNOB);
     }
+#endif
 
-#if CONFIG_USE_SPINNER
+#if LV_USE_SPINNER
     else if(lv_obj_check_type(obj, &lv_spinner_class)) {
         lv_obj_add_style(obj, &theme->styles.arc_indic, 0);
         lv_obj_add_style(obj, &theme->styles.arc_indic, LV_PART_INDICATOR);
@@ -1024,7 +1030,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_INPUT
+#if LV_USE_INPUT
     else if(lv_obj_check_type(obj, &lv_input_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_small, 0);
@@ -1038,26 +1044,26 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_CALENDAR
+#if LV_USE_CALENDAR
     else if(lv_obj_check_type(obj, &lv_calendar_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_zero, 0);
     }
 
-#if CONFIG_USE_CALENDAR_HEADER_ARROW
+#if LV_USE_CALENDAR_HEADER_ARROW
     else if(lv_obj_check_type(obj, &lv_calendar_header_arrow_class)) {
         lv_obj_add_style(obj, &theme->styles.calendar_header, 0);
     }
 #endif
 
-#if CONFIG_USE_CALENDAR_HEADER_DROPDOWN
+#if LV_USE_CALENDAR_HEADER_DROPDOWN
     else if(lv_obj_check_type(obj, &lv_calendar_header_dropdown_class)) {
         lv_obj_add_style(obj, &theme->styles.calendar_header, 0);
     }
 #endif
 #endif
 
-#if CONFIG_USE_KEYBOARD
+#if LV_USE_KEYBOARD
     else if(lv_obj_check_type(obj, &lv_keyboard_class)) {
         lv_obj_add_style(obj, &theme->styles.scr, 0);
         lv_obj_add_style(obj, theme->disp_size == DISP_LARGE ? &theme->styles.pad_small : &theme->styles.pad_tiny, 0);
@@ -1074,19 +1080,19 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_LIST
-    else if(lv_obj_check_type(obj, &ltd_list_class)) {
+#if LV_USE_LIST
+    else if(lv_obj_check_type(obj, &leetide_list_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.list_bg, 0);
         // lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
         // lv_obj_add_style(obj, &theme->styles.scrollbar_scrolled, LV_PART_SCROLLBAR | LV_STATE_SCROLLED);
         return;
     }
-    else if(lv_obj_check_type(obj, &ltd_list_text_class)) {
+    else if(lv_obj_check_type(obj, &leetide_list_text_class)) {
         lv_obj_add_style(obj, &theme->styles.bg_color_grey, 0);
         lv_obj_add_style(obj, &theme->styles.list_item_grow, 0);
     }
-    else if(lv_obj_check_type(obj, &ltd_list_button_class)) {
+    else if(lv_obj_check_type(obj, &leetide_list_button_class)) {
         lv_obj_add_style(obj, &theme->styles.bg_color_white, 0);
         lv_obj_add_style(obj, &theme->styles.list_btn, 0);
         lv_obj_add_style(obj, &theme->styles.bg_color_primary, LV_STATE_FOCUS_KEY);
@@ -1096,18 +1102,18 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-    else if(lv_obj_check_type(obj, &ltd_text_row_class))
+    else if(lv_obj_check_type(obj, &leetide_text_row_class))
     {
         lv_obj_add_style(obj, &theme->styles.btn, 0);
         lv_obj_set_style_margin_left(obj, -PAD_DEF, 0);
         lv_obj_add_style(obj, &theme->styles.pressed, LV_STATE_PRESSED);
     }
-    else if(lv_obj_check_type(obj, &ltd_text_row_text_class)) {
+    else if(lv_obj_check_type(obj, &leetide_text_row_text_class)) {
         lv_obj_add_style(obj, &theme->styles.list_item_grow, 0);
         lv_obj_add_style(obj, &theme->styles.margin_tiny, 0);
     }
 
-#if CONFIG_USE_MENU
+#if LV_USE_MENU
     else if(lv_obj_check_type(obj, &lv_menu_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.menu_bg, 0);
@@ -1145,7 +1151,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.menu_separator, 0);
     }
 #endif
-#if CONFIG_USE_MSGBOX
+#if LV_USE_MSGBOX
     else if(lv_obj_check_type(obj, &lv_msgbox_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_zero, 0);
@@ -1184,7 +1190,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 
 #endif
 
-#if CONFIG_USE_SPINBOX
+#if LV_USE_SPINBOX
     else if(lv_obj_check_type(obj, &lv_spinbox_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
         lv_obj_add_style(obj, &theme->styles.pad_small, 0);
@@ -1193,7 +1199,7 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.bg_color_primary, LV_PART_CURSOR);
     }
 #endif
-#if CONFIG_USE_TILEVIEW
+#if LV_USE_TILEVIEW
     else if(lv_obj_check_type(obj, &lv_tileview_class)) {
         lv_obj_add_style(obj, &theme->styles.scr, 0);
         lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
@@ -1205,20 +1211,20 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
     }
 #endif
 
-#if CONFIG_USE_TABVIEW
-    else if(lv_obj_check_type(obj, &ltd_tablist_class)) {
+#if LV_USE_TABVIEW
+    else if(lv_obj_check_type(obj, &lv_tabview_class)) {
         lv_obj_add_style(obj, &theme->styles.scr, 0);
         lv_obj_add_style(obj, &theme->styles.pad_zero, 0);
     }
 #endif
 
-#if CONFIG_USE_WIN
+#if LV_USE_WIN
     else if(lv_obj_check_type(obj, &lv_win_class)) {
         lv_obj_add_style(obj, &theme->styles.clip_corner, 0);
     }
 #endif
 
-#if CONFIG_USE_SCALE
+#if LV_USE_SCALE
     else if(lv_obj_check_type(obj, &lv_scale_class)) {
         lv_obj_add_style(obj, &theme->styles.scale, LV_PART_MAIN);
         lv_obj_add_style(obj, &theme->styles.scale, LV_PART_INDICATOR);
@@ -1240,5 +1246,8 @@ static void style_init_reset(lv_style_t * style)
         lv_style_init(style);
     }
 }
+
+#endif
+
 
 #endif

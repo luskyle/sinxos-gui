@@ -1,0 +1,163 @@
+
+/* background 在 gtk 4.14.5 中失效，应该使用 background 来调整背景色 */
+
+
+.leetide-button {
+    color: white;
+    background: white;
+    /* border: 1px solid lightgray; */
+    padding: 12px 10px;
+    border-radius:0.15em;
+    box-shadow: 0 0px 2px 0 #909399;
+    transition: box-shadow 200ms;
+    min-width: 100px;
+    margin: 5px 0;
+}
+
+.leetide-button:hover {
+    /* box-shadow: 2px 2px 2px 0 #909399; */
+    box-shadow: 0 0 5px dimgray;
+}
+
+@keyframes shadow {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1.1); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes scale{
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1.1); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.leetide-button:active {
+    box-shadow: -0.5px 1px 2px 1px #909399;
+    animation: scale 200ms linear;
+}
+
+.boe-btn-default {
+    color: black;
+    background: whitesmoke;
+}
+
+.boe-btn-primary-level1 {
+    background: #E6EFF8;
+    /* color: black; */
+    color: #005EBA;
+}
+
+.boe-btn-primary-level2 {
+    background: #CCDFF1;
+    /* color: black; */
+    color: #005EBA;
+}
+
+.boe-btn-primary-level3 {
+    background: #B3CFEA;
+    /* color: black; */
+    color: #005EBA;
+}
+
+.boe-btn-primary-level4 {
+    background: #99BFE3;
+    /* color: black; */
+    color: #005EBA;
+}
+
+.boe-btn-primary-level5 {
+    background: #80AFDD;
+    /* color: black; */
+    color: #005EBA;
+}
+
+.boe-btn-primary-level6 {
+    background: #669ED6;
+}
+
+.boe-btn-primary-level7 {
+    background: #4D8ECF;
+}
+
+.boe-btn-primary-level8 {
+    background: #337EC8;
+}
+
+.boe-btn-primary-level9 {
+    background: #1A6EC1;
+}
+
+.boe-btn-primary {
+    background: #005EBA;
+}
+
+.boe-btn-success {
+    background: #45BC7D;
+}
+
+.boe-btn-success-level1{
+    background: #ECF8F2;
+    /* color: black; */
+    color: #45BC7D;
+}
+
+.boe-btn-success-level2{
+    background: #DAF2E5;
+    /* color: black; */
+    color: #45BC7D;
+}
+
+
+.boe-btn-warning {
+    background: #FFC757;
+}
+
+.boe-btn-warning-level1 {
+    background: #FFF9EE;
+    /* color: black; */
+    color: #FFC757;
+}
+
+.boe-btn-warning-level2 {
+    background: #FFF4DD;
+    /* color: black; */
+    color: #FFC757;
+}
+
+
+.boe-btn-danger {
+    background: #FF5757;
+}
+
+.boe-btn-danger-level1 {
+    background: #FFEEEE;
+    /* color: black; */
+    color: #FF5757;
+}
+
+.boe-btn-danger-level2 {
+    background: #FFDDDD;
+    /* color: black; */
+    color: #FF5757;
+}
+
+
+.boe-btn-info {
+    background: #909399;
+}
+
+.boe-btn-info-level1 {
+    background: #F4F4F5;
+    /* color: black; */
+    color: #909399;
+}
+
+.boe-btn-info-level2 {
+    background: #E9E9EB;
+    /* color: black; */
+    color: #909399;
+}

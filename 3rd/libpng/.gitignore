@@ -77,15 +77,3 @@ pngout.png
 
 # Libpng CI artifacts
 out/
-
-
-tests/*.cmake
-scripts/cmake/*.cmake
-CTestTestfile.cmake
-*.sln
-PNGConfig*.cmake
-
-*.dir
-
-!Release
-!Release/*

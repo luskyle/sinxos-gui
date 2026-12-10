@@ -1,0 +1,6 @@
+libad*
+adw-enums.h
+adw-enums.c
+adw-enums-private.h
+adw-enums-private.c
+adw-public-types.c

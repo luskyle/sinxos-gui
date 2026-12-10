@@ -19,9 +19,9 @@
 *
 *************************************************************************************/
 
-#include "../main.h"
+#include "main.h"
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
 static void main_page_btn_call_pressed_cb(lv_event_t* e);
 
@@ -29,11 +29,11 @@ static void main_page_guesture_cb(lv_event_t* e);
 
 void regedit_main_page_event(ui_tree* tree)
 {
-    ui_tree_node* page_node = ltd_find_node_by_name(tree, "page");
-    ltd_event_add_gesture(page_node->object, main_page_guesture_cb);
+    ui_tree_node* page_node = leetide_find_node_by_name(tree, "page");
+    leetide_event_add_gesture(page_node->object, main_page_guesture_cb);
 
-    ui_tree_node* btn_call_node = ltd_find_node_by_name(tree, "btn_call");
-    ltd_event_add_pressed(btn_call_node->object, main_page_btn_call_pressed_cb);
+    ui_tree_node* btn_call_node = leetide_find_node_by_name(tree, "btn_call");
+    leetide_event_add_pressed(btn_call_node->object, main_page_btn_call_pressed_cb);
 }
 
 void main_page_guesture_cb(lv_event_t* e)
@@ -45,16 +45,16 @@ void main_page_guesture_cb(lv_event_t* e)
     {
         printf("gusture: left \n");
 
-        ui_tree* tree = ltd_page_load("ui/apps_page.xml", "fade in", 200);
+        ui_tree* tree = leetide_page_load("ui/apps_page.xml", "fade in", 200);
         regedit_apps_page_event(tree);
 
-        // ui_tree_node* applist_node = ltd_find_node_by_name(tree, "applist");
-        // ltd_list_add_button(applist_node->object, "images/lighting.json", 50, 50, 1, "test");
-        // ltd_list_add_button(applist_node->object, "", 0, 0, 0, "test");
-        // ltd_list_add_button(applist_node->object, "", 0, 0, 0, "test");
-        // ltd_list_add_button(applist_node->object, "", 0, 0, 0, "test");
-        // ltd_list_add_button(applist_node->object, "", 0, 0, 0, "test");
-        // ltd_list_add_button(applist_node->object, "", 0, 0, 0, "test");
+        // ui_tree_node* applist_node = leetide_find_node_by_name(tree, "applist");
+        // leetide_list_add_button(applist_node->object, "images/lighting.json", 50, 50, 1, "test");
+        // leetide_list_add_button(applist_node->object, "", 0, 0, 0, "test");
+        // leetide_list_add_button(applist_node->object, "", 0, 0, 0, "test");
+        // leetide_list_add_button(applist_node->object, "", 0, 0, 0, "test");
+        // leetide_list_add_button(applist_node->object, "", 0, 0, 0, "test");
+        // leetide_list_add_button(applist_node->object, "", 0, 0, 0, "test");
 
         // lv_color_t bgcolor = lv_get_color_from_hex(COLOR_BOE_BLACK);
         // lv_obj_set_style_bg_color(applist_node->object, bgcolor, 0);
@@ -62,16 +62,10 @@ void main_page_guesture_cb(lv_event_t* e)
     else if(dir == LV_DIR_RIGHT)
     {
         printf("gusture: right \n");
-
-        lv_display_t* disp = ltd_empty_window_get_diaplay();
-        ltd_screen_pc_set_theme(disp, 0);
     }
     else if(dir == LV_DIR_TOP)
     {
         printf("gusture: top \n");
-
-        lv_display_t* disp = ltd_empty_window_get_diaplay();
-        ltd_screen_pc_set_theme(disp, 1);
     }
     else if(dir == LV_DIR_BOTTOM)
     {
@@ -82,7 +76,7 @@ void main_page_guesture_cb(lv_event_t* e)
 void main_page_btn_call_pressed_cb(lv_event_t* e)
 {
     printf("pressed\n");
-    ui_tree* tree = ltd_page_load("ui/sos_page.xml", "fade in", 200);
+    ui_tree* tree = leetide_page_load("ui/sos_page.xml", "fade in", 200);
     regedit_sos_page_event(tree);
 }
 

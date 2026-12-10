@@ -21,14 +21,24 @@
 
 #pragma once
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include "core/lv_obj.h"
+/*********************
+ *    INCLUDES
+ *********************/
+#include "3rd/lvgl/core/lv_obj.h"
 
+/*********************
+ *    DEFINES
+ *********************/
+
+/**********************
+ *    TYPEDEFS
+ **********************/
 
 typedef void (*lv_theme_apply_cb_t)(lv_theme_t *, lv_obj_t *);
 

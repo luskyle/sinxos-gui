@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="libadwaita">
+  <requires lib="gtk" version="4.0"/>
+  <template class="LeetideButtonRow" parent="AdwPreferencesRow">
+    <property name="activatable">True</property>
+    <property name="accessible-role">button</property>
+    <accessibility>
+      <relation name="labelled-by">title</relation>
+    </accessibility>
+    <style>
+      <class name="button"/>
+    </style>
+    <property name="child">
+      <object class="GtkBox" id="contents">
+        <property name="halign">center</property>
+        <child>
+          <object class="GtkImage" id="start_image">
+            <property name="resource" bind-source="LeetideButtonRow" bind-property="start-icon-resource-name" bind-flags="sync-create"/>
+            <binding name="visible">
+              <closure function="string_is_not_empty" type="gboolean">
+                <lookup name="resource">start_image</lookup>
+              </closure>
+            </binding>
+            <property name="valign">center</property>
+            <style>
+              <class name="icon"/>
+              <class name="start"/>
+            </style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="title">
+            <binding name="visible">
+              <closure function="string_is_not_empty" type="gboolean">
+                <lookup name="label">title</lookup>
+              </closure>
+            </binding>
+            <property name="label" bind-source="LeetideButtonRow" bind-property="title" bind-flags="sync-create"/>
+            <property name="ellipsize">end</property>
+            <property name="mnemonic-widget">LeetideButtonRow</property>
+            <property name="use-underline" bind-source="LeetideButtonRow" bind-property="use-underline" bind-flags="sync-create"/>
+            <property name="xalign">0.5</property>
+            <property name="justify">center</property>
+            <property name="use-markup" bind-source="LeetideButtonRow" bind-property="use-markup" bind-flags="sync-create"/>
+            <style>
+              <class name="title"/>
+            </style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkImage" id="end_image">
+            <property name="resource" bind-source="LeetideButtonRow" bind-property="end-icon-resource-name" bind-flags="sync-create"/>
+            <binding name="visible">
+              <closure function="string_is_not_empty" type="gboolean">
+                <lookup name="resource">end_image</lookup>
+              </closure>
+            </binding>
+            <property name="valign">center</property>
+            <style>
+              <class name="icon"/>
+              <class name="end"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

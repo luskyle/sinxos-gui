@@ -1,0 +1,40 @@
+
+
+.text-card-title{
+    font-weight: bold;
+    font-size: larger;
+}
+
+.text-card-subtitle{
+    color: #909399;
+    margin-bottom: 0.5rem;
+}
+
+.text-card-content{
+    color: #303133;
+}
+
+#text-card-box{
+    /* color: white; */
+    background: white;
+    /* border: 1px solid lightgray; */
+    padding: 12px 10px;
+    border-radius:0.15em;
+    /* box-shadow: 0 1px 2px 0 #909399; */
+    box-shadow: 0 0 5px dimgray;
+    transition: box-shadow 200ms;
+    min-width: 100px;
+    margin: 5px 0;
+}
+
+#text-card-box:hover {
+    box-shadow: 0 0 15px 0 #909399;
+}
+
+@keyframes shadow {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1.1); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}

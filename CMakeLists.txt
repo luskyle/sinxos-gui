@@ -8,37 +8,104 @@ project(${LEETIDE_GUI_NAME})
 
 
 include(${CMAKE_SOURCE_DIR}/cmake-env/set_console_output_color.cmake)
-include(${CMAKE_SOURCE_DIR}/cmake-env/debug_feature.cmake)
 include(${CMAKE_SOURCE_DIR}/cmake-env/readconfig.cmake)
+include(${CMAKE_SOURCE_DIR}/cmake-env/debug_feature.cmake)
 
 
-set(LIB_VERSION 1.0.0)
-set(LIB_SOVERSION 1)
+if(CONFIG_GUI_LINUX_DESKTOP)
 
+    include(${CMAKE_SOURCE_DIR}/cmake-env/desktop_linux.cmake)
 
-if(__linux__)
+elseif(CONFIG_GUI_WINDOWS_DESKTOP)
 
-        set(LINUX_INSTALL_LOCAL "/usr/local")
+    include(${CMAKE_SOURCE_DIR}/cmake-env/desktop_windows.cmake)
 
-        include(${CMAKE_SOURCE_DIR}/cmake-env/linux.cmake)
-        include(${CMAKE_SOURCE_DIR}/cmake-env/install/install_linux.cmake)
+elseif(CONFIG_GUI_LINUX_PAD)
 
-elseif(__WIN32__)
+    include(${CMAKE_SOURCE_DIR}/cmake-env/desktop_windows.cmake)
 
-        set(WINDOWS_INSTALL_X86 "C:/Program Files (x86)")
-        
-        include(${CMAKE_SOURCE_DIR}/cmake-env/install/preinstall_windows.cmake)
-        include(${CMAKE_SOURCE_DIR}/cmake-env/windows.cmake)
-        include(${CMAKE_SOURCE_DIR}/cmake-env/install/install_windows.cmake)
+elseif(CONFIG_GUI_MOBILE)
 
-elseif(CONFIG_GUI_ESP32)
+    include(${CMAKE_SOURCE_DIR}/cmake-env/mobile.cmake)
 
-        include(${COMPONENT_DIR}/cmake-env/readconfig.cmake)
+elseif(CONFIG_GUI_LINUX_WATCH)
 
-        if(ESP_PLATFORM)
-                include(${COMPONENT_DIR}/cmake-env/embedded_lvgl_esp32.cmake)
-        endif()
+    include(${CMAKE_SOURCE_DIR}/cmake-env/watch_linux.cmake)
 
-        include(${COMPONENT_DIR}/cmake-env/install/install_linux.cmake)
+elseif(CONFIG_GUI_LINUX_EMBEDDED)
+    
+    if(ESP_PLATFORM)
+        include(${COMPONENT_DIR}/cmake-env/embedded_lvgl_esp32.cmake)
+    endif()
+
 endif()
 
+
+# uninstall
+# sudo xargs rm -vf < install_manifest.txt
+
+# install
+install(TARGETS ${OUT_LIB_NAME} DESTINATION /usr/local/leetide/lib)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/3rd/lvgl/
+        DESTINATION /usr/local/leetide/include/gui/3rd/lvgl
+        FILES_MATCHING PATTERN "*.h"
+        PATTERN "demos" EXCLUDE
+        PATTERN "examples" EXCLUDE
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/animation
+        DESTINATION /usr/local/leetide/include/gui/
+        FILES_MATCHING PATTERN "*.h"
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/basic
+        DESTINATION /usr/local/leetide/include/gui/
+        FILES_MATCHING PATTERN "*.h"
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/bindings
+        DESTINATION /usr/local/leetide/include/gui/
+        FILES_MATCHING PATTERN "*.h"
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/controls
+        DESTINATION /usr/local/leetide/include/gui/
+        FILES_MATCHING PATTERN "*.h"
+        PATTERN "*.mo"
+        PATTERN "glsl" EXCLUDE
+        PATTERN "icons" EXCLUDE
+        PATTERN "stylesheet" EXCLUDE
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/events
+        DESTINATION /usr/local/leetide/include/gui/
+        FILES_MATCHING PATTERN "*.h"
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/fonts
+        DESTINATION /usr/local/leetide/include/gui
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/icons
+        DESTINATION /usr/local/leetide/include/gui
+        FILES_MATCHING PATTERN "*.h"
+        PATTERN "*.png"
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/styles
+        DESTINATION /usr/local/leetide/include/gui
+        FILES_MATCHING PATTERN "*.h"
+        PATTERN "css" EXCLUDE
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/window
+        DESTINATION /usr/local/leetide/include/gui
+        FILES_MATCHING PATTERN "*.h"
+)
+
+install(FILES
+        ${CMAKE_SOURCE_DIR}/leetide-gui-main.h
+        ${CMAKE_SOURCE_DIR}/leetide-gui.h
+        DESTINATION /usr/local/leetide/include/gui
+)

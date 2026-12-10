@@ -1,0 +1,120 @@
+/*************************************************************************************
+* 
+* LGPL Licence
+* 
+* Copyright (C) 2024-2029 luzhanhui, BOE. All right reserved.
+*
+* leetide-ext-gui is free software: you can redistribute it and/or modify 
+* it under the terms of the GNU Lesser General Public License as published by 
+* the Free Software Foundation, either version 3 of the License, or 
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful, but
+* WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY 
+* or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for 
+* more details.
+*
+* You should have received a copy of the GNU Lesser General Public License along 
+* with leetide-ext-gui. If not, see <https://www.gnu.org/licenses/>.
+*
+*************************************************************************************/
+
+/*
+ * Copyright (C) 2018-2020 Purism SPC
+ *
+ * SPDX-License-Identifier: LGPL-2.1-or-later
+ */
+
+#pragma once
+
+#include "config.h"
+
+#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+#error "Only <adwaita.h> can be included directly."
+#endif
+
+#include "adw-version.h"
+
+#include <gtk/gtk.h>
+#include "adw-action-row.h"
+
+G_BEGIN_DECLS
+
+#define ADW_TYPE_COMBO_ROW (adw_combo_row_get_type())
+
+ADW_AVAILABLE_IN_ALL
+G_DECLARE_DERIVABLE_TYPE (AdwComboRow, adw_combo_row, ADW, COMBO_ROW, AdwActionRow)
+
+/**
+ * AdwComboRowClass
+ * @parent_class: The parent class
+ */
+struct _AdwComboRowClass
+{
+  AdwActionRowClass parent_class;
+
+  /*< private >*/
+  gpointer padding[4];
+};
+
+ADW_AVAILABLE_IN_ALL
+GtkWidget *adw_combo_row_new (void) G_GNUC_WARN_UNUSED_RESULT;
+
+ADW_AVAILABLE_IN_ALL
+GListModel *adw_combo_row_get_model (AdwComboRow *self);
+ADW_AVAILABLE_IN_ALL
+void        adw_combo_row_set_model (AdwComboRow *self,
+                                     GListModel  *model);
+
+ADW_AVAILABLE_IN_ALL
+guint adw_combo_row_get_selected (AdwComboRow *self);
+ADW_AVAILABLE_IN_ALL
+void  adw_combo_row_set_selected (AdwComboRow *self,
+                                  guint        position);
+
+ADW_AVAILABLE_IN_ALL
+gpointer adw_combo_row_get_selected_item (AdwComboRow *self);
+
+ADW_AVAILABLE_IN_ALL
+GtkListItemFactory *adw_combo_row_get_factory (AdwComboRow        *self);
+ADW_AVAILABLE_IN_ALL
+void                adw_combo_row_set_factory (AdwComboRow        *self,
+                                               GtkListItemFactory *factory);
+
+ADW_AVAILABLE_IN_1_6
+GtkListItemFactory *adw_combo_row_get_header_factory (AdwComboRow        *self);
+ADW_AVAILABLE_IN_1_6
+void                adw_combo_row_set_header_factory (AdwComboRow        *self,
+                                                      GtkListItemFactory *factory);
+
+ADW_AVAILABLE_IN_ALL
+GtkListItemFactory *adw_combo_row_get_list_factory (AdwComboRow        *self);
+ADW_AVAILABLE_IN_ALL
+void                adw_combo_row_set_list_factory (AdwComboRow        *self,
+                                                    GtkListItemFactory *factory);
+
+ADW_AVAILABLE_IN_ALL
+GtkExpression *adw_combo_row_get_expression (AdwComboRow   *self);
+ADW_AVAILABLE_IN_ALL
+void           adw_combo_row_set_expression (AdwComboRow   *self,
+                                             GtkExpression *expression);
+
+ADW_AVAILABLE_IN_ALL
+gboolean adw_combo_row_get_use_subtitle (AdwComboRow *self);
+ADW_AVAILABLE_IN_ALL
+void     adw_combo_row_set_use_subtitle (AdwComboRow *self,
+                                         gboolean     use_subtitle);
+
+ADW_AVAILABLE_IN_1_4
+gboolean adw_combo_row_get_enable_search (AdwComboRow *self);
+ADW_AVAILABLE_IN_1_4
+void     adw_combo_row_set_enable_search (AdwComboRow *self,
+                                          gboolean     enable_search);
+
+ADW_AVAILABLE_IN_1_6
+void                     adw_combo_row_set_search_match_mode (AdwComboRow              *self,
+                                                              GtkStringFilterMatchMode  search_match_mode);
+ADW_AVAILABLE_IN_1_6
+GtkStringFilterMatchMode adw_combo_row_get_search_match_mode (AdwComboRow              *self);
+
+G_END_DECLS

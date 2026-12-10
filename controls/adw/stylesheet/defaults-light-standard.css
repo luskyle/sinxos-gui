@@ -1,0 +1,43 @@
+
+/* 符合 css 标准写法，但是 gtk 不支持变量替换语法。
+事实上，gtk 实现了 css 的一个子集，有自己特殊的语法
+详情请参阅 https://docs.gtk.org/gtk3/css-overview.html */
+
+
+:root{
+    --accent_bg_color: var(--blue_3);
+    --accent_fg_color: white;
+    --accent_color: var(--blue_4);
+    --destructive_bg_color: var(--red_3);
+    --destructive_fg_color: white;
+    --destructive_color: var(--red_4);
+    --success_bg_color: var(--green_4);
+    --success_fg_color: white;
+    --success_color: #1b8553;
+    --warning_bg_color: var(--yellow_5);
+    --warning_fg_color: rgba(0, 0, 0, 0.8);
+    --warning_color: #9c6e03;
+    --error_bg_color: var(--red_3);
+    --error_fg_color: white;
+    --error_color: var(--red_4);
+    --window_bg_color: #fafafa;
+    --window_fg_color: rgba(0, 0, 0, 0.8);
+    --view_bg_color: #ffffff;
+    --view_fg_color: rgba(0, 0, 0, 0.8);
+    --headerbar_bg_color: #ebebeb;
+    --headerbar_fg_color: rgba(0, 0, 0, 0.8);
+    --headerbar_border_color: rgba(0, 0, 0, 0.8);
+    --headerbar_backdrop_color: var(--window_bg_color);
+    --headerbar_shade_color: rgba(0, 0, 0, 0.07);
+    --card_bg_color: #ffffff;
+    --card_fg_color: rgba(0, 0, 0, 0.8);
+    --card_shade_color: rgba(0, 0, 0, 0.07);
+    --dialog_bg_color: #fafafa;
+    --dialog_fg_color: rgba(0, 0, 0, 0.8);
+    --popover_bg_color: #ffffff;
+    --popover_fg_color: rgba(0, 0, 0, 0.8);
+    --shade_color: rgba(0, 0, 0, 0.07);
+    --scrollbar_outline_color: white;
+}
+
+@import url("base.css");

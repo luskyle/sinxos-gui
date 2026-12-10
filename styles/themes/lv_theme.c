@@ -20,9 +20,9 @@
 *************************************************************************************/
 
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
-#include "core/core.h"
+#include "3rd/lvgl/lvgl.h"
 
 /*********************
  *      DEFINES
@@ -79,19 +79,19 @@ void lv_theme_set_apply_cb(lv_theme_t * theme, lv_theme_apply_cb_t apply_cb)
 const lv_font_t * lv_theme_get_font_small(lv_obj_t * obj)
 {
     lv_theme_t * th = lv_theme_get_from_obj(obj);
-    return th ? th->font_small : CONFIG_FONT_DEFAULT;
+    return th ? th->font_small : LV_FONT_DEFAULT;
 }
 
 const lv_font_t * lv_theme_get_font_normal(lv_obj_t * obj)
 {
     lv_theme_t * th = lv_theme_get_from_obj(obj);
-    return th ? th->font_normal : CONFIG_FONT_DEFAULT;
+    return th ? th->font_normal : LV_FONT_DEFAULT;
 }
 
 const lv_font_t * lv_theme_get_font_large(lv_obj_t * obj)
 {
     lv_theme_t * th = lv_theme_get_from_obj(obj);
-    return th ? th->font_large : CONFIG_FONT_DEFAULT;
+    return th ? th->font_large : LV_FONT_DEFAULT;
 }
 
 lv_color_t lv_theme_get_color_primary(lv_obj_t * obj)

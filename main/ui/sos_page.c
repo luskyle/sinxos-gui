@@ -19,9 +19,9 @@
 *
 *************************************************************************************/
 
-#include "../main.h"
+#include "main.h"
 
-#if __linux__ || _WIN32
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
 
 void sos_page_guesture_cb(lv_event_t* e)
 {
@@ -35,7 +35,7 @@ void sos_page_guesture_cb(lv_event_t* e)
     else if(dir == LV_DIR_RIGHT)
     {
         printf("gusture: right \n");
-        ui_tree* tree = ltd_page_load("ui/main_page.xml", "fade out", 200);
+        ui_tree* tree = leetide_page_load("ui/main_page.xml", "fade out", 200);
         regedit_main_page_event(tree);
     }
     else if(dir == LV_DIR_TOP)
@@ -51,8 +51,8 @@ void sos_page_guesture_cb(lv_event_t* e)
 
 void regedit_sos_page_event(ui_tree* tree)
 {
-    ui_tree_node* page_node = ltd_find_node_by_name(tree, "page");
-    ltd_event_add_gesture(page_node->object, sos_page_guesture_cb);
+    ui_tree_node* page_node = leetide_find_node_by_name(tree, "page");
+    leetide_event_add_gesture(page_node->object, sos_page_guesture_cb);
 }
 
 #endif

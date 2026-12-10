@@ -1,0 +1,75 @@
+# Kconfig file for LVGL v9.0.0
+
+menu "LVGL configuration"
+
+	choice
+		prompt "window opening method"
+		default LV_USE_SDL
+
+		config LV_USE_LINUX_FBDEV
+			bool "Driver for /dev/fb"
+		config LV_USE_SDL
+			bool "Use SDL to open window on PC and handle mouse and keyboard"
+	endchoice
+	
+	config LV_USE_FREETYPE
+		bool "Use freetype to load font"
+
+	choice
+		prompt "drawing method"
+		default LV_USE_DRAW_SW
+
+		config LV_USE_DRAW_SW
+			bool "Use system CPU rending"
+
+		config LV_USE_DRAW_VGLITE
+			bool "Use NXP's VG-Lite GPU on iMX RTxxx platforms."
+
+		config LV_USE_DRAW_PXP
+			bool "Use NXP's PXP on iMX RTxxx platforms."
+
+		config LV_USE_DRAW_DAVE2D
+			bool "Use Renesas Dave2D on RA  platforms."
+
+		config LV_USE_DRAW_SDL
+			bool "Draw using cached SDL textures"
+	endchoice
+	
+	config LV_USE_LOG
+		bool "Enable the log module"
+
+	config LV_USE_ASSERT
+		bool "Enable the assert module"
+
+	config LV_USE_DEBUG
+		bool "Enable the debug module"
+
+	config LV_USE_SYSMON
+		bool "Enable system monitor component"
+	
+	config LV_USE_PROFILER
+		bool "Enable the runtime performance profiler"
+
+	config LV_USE_MONKEY
+		bool "Enable Monkey test"
+
+	config LV_USE_GRIDNAV
+		bool "Enable grid navigation"
+
+
+	choice
+		prompt "color depth"
+		default LV_COLOR_DEPTH_16
+
+		config LV_COLOR_DEPTH_16
+			bool "16 bit(RGB565)"
+		config LV_COLOR_DEPTH_32
+			bool "32 bit(XRGB8888)"
+	endchoice
+	
+	config LV_COLOR_DEPTH
+		int
+		default 16 if LV_COLOR_DEPTH_16
+		default 32 if LV_COLOR_DEPTH_32
+
+endmenu

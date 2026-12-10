@@ -12,11 +12,3 @@ tmp
 .vs
 **/*.DS_Store
 _b
-
-config.h
-rlottie.pc
-rlottieConfig.cmake
-rlottieConfigVersion.cmake
-rlottieTargets.cmake
-
-!/Release

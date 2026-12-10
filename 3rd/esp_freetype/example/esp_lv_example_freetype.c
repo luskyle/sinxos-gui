@@ -10,7 +10,7 @@
 //#ifdef CONFIG_ESP_FREETYPE_EXAMPLE_LVGL
 #if 1
 #include "esp_lv_example_freetype.h"
-#include "core.h"
+#include "lvgl.h"
 
 /*********************
  *      DEFINES
@@ -68,8 +68,9 @@ void esp_lv_example_freetype(void)
     lv_style_set_text_align(&style, LV_TEXT_ALIGN_CENTER);
 
     /*Create a label with the new style*/
-    lv_obj_t * label = ltd_text_create(lv_scr_act(), "Hello Retro-Yao-Mio\nI'm a font created with FreeType");
+    lv_obj_t * label = lv_label_create(lv_scr_act());
     lv_obj_add_style(label, &style, 0);
+    lv_label_set_text(label, "Hello Retro-Yao-Mio\nI'm a font created with FreeType");
     lv_obj_center(label);
 }
 

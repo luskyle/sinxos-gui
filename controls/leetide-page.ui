@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="LeetidePage" parent="AdwBin">
+    <property name="child">
+      <object class="AdwToastOverlay" id="mainflet">
+
+        <child>
+          <object class="AdwLeaflet" id="sub_page">
+            <property name="can-navigate-back">True</property>
+            <!-- <property name="transition-type" bind-source="main_page" bind-property="transition-type" bind-flags="sync-create|bidirectional"/> -->
+            <child>
+              <object class="AdwLeaflet" id="main_page">
+                <property name="can-navigate-back">True</property>
+                <!-- <property name="transition-type" bind-source="main_page" bind-property="transition-type" bind-flags="sync-create|bidirectional"/> -->
+                  <child>
+                    <object class="GtkBox" id="box">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">20</property>
+                        <property name="visible">True</property>
+                        <property name="halign">center</property>
+                        <property name="valign">start</property>
+                        <property name="hexpand">True</property>
+                        <!-- <child>
+                          <object class="GtkButton">
+                            <property name="halign">start</property>
+                            <property name="valign">start</property>
+                            <property name="tooltip-text" translatable="yes">Back</property>
+                            <property name="icon-name">go-previous-symbolic</property>
+                            <signal name="clicked" handler="leaflet_back_clicked_cb" swapped="yes"/>
+                          </object>
+                        </child> -->
+                    </object>
+                  </child>
+              </object>
+            </child>
+
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </template>
+</interface>
+
+
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="LeetidePage" parent="AdwBin">
+    <property name="child">
+        <object class="AdwLeaflet" id="page">
+            <property name="can-unfold">False</property>
+            <property name="can-navigate-back">True</property>
+            <property name="transition-type" bind-source="box" bind-property="transition-type" bind-flags="sync-create|bidirectional"/>
+            <child>
+                <object class="GtkBox" id="box">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">20</property>
+                    <property name="visible">True</property>
+                    <property name="halign">center</property>
+                    <property name="valign">start</property>
+                    <property name="hexpand">True</property>
+                </object>
+            </child>
+            <child>
+              <object class="AdwLeafletPage">
+                <property name="navigatable">True</property>
+                <property name="child">
+                  <object class="GtkSeparator"/>
+                </property>
+              </object>
+            </child>
+        </object>
+    </property>
+  </template>
+</interface> -->

@@ -52,7 +52,7 @@ class LvFont extends Font {
 
     return `
 #if (LV_FONT_FMT_TXT_LARGE == 0)
-#  error "Too large font or glyphs in ${this.font_name.toUpperCase()}. Enable LV_FONT_FMT_TXT_LARGE in leetide-gui-conf.h")
+#  error "Too large font or glyphs in ${this.font_name.toUpperCase()}. Enable LV_FONT_FMT_TXT_LARGE in lv_conf.h")
 #endif
 `.trimLeft();
   }
@@ -67,9 +67,9 @@ class LvFont extends Font {
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
-#include "core.h"
+#include "lvgl.h"
 #else
-#include "${this.opts.lv_include || 'core/core.h'}"
+#include "${this.opts.lv_include || 'lvgl/lvgl.h'}"
 #endif
 
 #ifndef ${guard_name}

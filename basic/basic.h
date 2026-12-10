@@ -19,10 +19,12 @@
 *
 *************************************************************************************/
 
-#pragma once
+#ifndef F83B7B80_5174_47CC_9D3C_8F6C5292C705
+#define F83B7B80_5174_47CC_9D3C_8F6C5292C705
 
-#include "base64/ltd-base64.h"
+#include "leetide-string.h"
+#include "converter/leetide-converter-base64.h"
 #include "json/cJson.h"
-#include "lz4/lz4.h"
-#include "ltd-xml.h"
-#include "ltd-string.h"
+
+
+#endif /* F83B7B80_5174_47CC_9D3C_8F6C5292C705 */

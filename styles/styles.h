@@ -19,7 +19,10 @@
 *
 *************************************************************************************/
 
-#pragma once
+#ifndef C467EBCF_0C6D_4E50_84EA_3120308DD4A4
+#define C467EBCF_0C6D_4E50_84EA_3120308DD4A4
 
+#include "leetide-css-basic.h"
 #include "colors/color.h"
-#include "ltd-style-parser.h"
+
+#endif /* C467EBCF_0C6D_4E50_84EA_3120308DD4A4 */

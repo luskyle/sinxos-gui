@@ -1,0 +1,33 @@
+mainmenu "leetide GUI test.exe configuration"
+
+choice
+	prompt "GUI for desktop/pad/mobile/watch/embedded application"
+	default GUI_LINUX_DESKTOP
+
+	config GUI_LINUX_DESKTOP
+		bool "desktop (linux)"
+	config GUI_WINDOWS_DESKTOP
+		bool "desktop (windows)"
+	config GUI_LINUX_WATCH
+		bool "watch"
+	config GUI_MOBILE
+		bool "mobile"
+	config GUI_LINUX_EMBEDDED
+		bool "embedded"
+endchoice
+
+
+menu "linux desktop configuration"
+	visible if GUI_LINUX_DESKTOP
+endmenu
+
+
+menu "windows desktop configuration"
+	visible if GUI_WINDOWS_DESKTOP
+endmenu
+
+
+menu "mobile configuration"
+	visible if GUI_MOBILE
+endmenu
+

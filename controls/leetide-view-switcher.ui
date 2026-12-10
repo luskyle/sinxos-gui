@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="LeetideViewSwitcher" parent="AdwBin">
+    <child>
+        <object class="AdwToolbarView">
+            <child type="top">
+                <object class="AdwWindowTitle">
+                    <property name="title" translatable="yes">Title</property>
+                </object>
+            </child>
+            <property name="content">
+                <object class="AdwViewStack" id="stack">
+                    <property name="hexpand">true</property>
+                    <child>
+                        <object class="AdwViewStackPage">
+                            <property name="name">page1</property>
+                            <property name="title">page1</property>
+                            <property name="resource-name">b-icon-account</property>
+                            <property name="child">
+                                <object class="GtkBox" id="page1_box">
+                                    <property name="name">page1_box</property>
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">20</property>
+                                    <property name="visible">True</property>
+                                    <property name="halign">center</property>
+                                    <property name="valign">start</property>
+                                    <property name="hexpand">True</property>
+                                </object>
+                            </property>
+                        </object>
+                    </child>
+
+                    <child>
+                        <object class="AdwViewStackPage">
+                            <property name="name">page2</property>
+                            <property name="title">page2</property>
+                            <property name="resource-name">b-icon-account-line</property>
+                            <property name="child">
+                                <object class="GtkBox" id="page2_box">
+                                    <property name="name">page2_box</property>
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">20</property>
+                                    <property name="visible">True</property>
+                                    <property name="halign">center</property>
+                                    <property name="valign">start</property>
+                                    <property name="hexpand">True</property>
+                                </object>
+                            </property>
+                        </object>
+                    </child>
+
+                    <child>
+                        <object class="AdwViewStackPage">
+                            <property name="name">page3</property>
+                            <property name="title">page3</property>
+                            <property name="resource-name">b-icon-account</property>
+                            <property name="child">
+                                <object class="GtkBox" id="page3_box">
+                                    <property name="name">page3_box</property>
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">20</property>
+                                    <property name="visible">True</property>
+                                    <property name="halign">center</property>
+                                    <property name="valign">start</property>
+                                    <property name="hexpand">True</property>
+                                </object>
+                            </property>
+                        </object>
+                    </child>
+                </object>
+            </property>
+
+            <child type="bottom">
+                <object class="AdwViewSwitcherBar" id="switcher_bar">
+                    <child>
+                        <object class="AdwViewSwitcher">
+                            <property name="stack">stack</property>
+                            <property name="policy">wide</property>
+                        </object>
+                    </child>
+                </object>
+            </child>
+        </object>
+
+    </child>
+  </template>
+</interface>

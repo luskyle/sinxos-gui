@@ -87,7 +87,7 @@ def gen_icons_h():
     result = []
     result.append('#ifndef C983481A_FFEE_4CD2_80E3_3FA504765447\n')
     result.append('#define C983481A_FFEE_4CD2_80E3_3FA504765447\n\n')
-    result.append('#include "core/core.h"\n\n')
+    result.append('#include "../../3rd/lvgl-9.0.0/lvgl.h"\n\n')
     result.append('// BOE icons\n')
     iconNames = __gen_icons_const_variables()
     result += iconNames

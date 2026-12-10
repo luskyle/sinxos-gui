@@ -21,8 +21,8 @@
 
 #pragma once
 
-#if __linux__ || _WIN32
-#include "core/core.h"
+#if CONFIG_GUI_LINUX_EMBEDDED || CONFIG_GUI_LINUX_WATCH
+#include "3rd/lvgl/lvgl.h"
 #endif
 
 typedef enum _BOE_BRAND_COLOR_LEVEL{

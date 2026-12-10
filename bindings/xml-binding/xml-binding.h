@@ -21,4 +21,5 @@
 
 #pragma once
 
-#include "ltd-ui-parser.h"
+#include "leetide-xml.h"
+#include "leetide-ui-parser.h"
